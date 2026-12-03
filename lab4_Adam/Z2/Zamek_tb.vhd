@@ -1,0 +1,59 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity Zamek_tb is
+end Zamek_tb;
+
+architecture Behavioral of Zamek_tb is
+    component Zamek
+        Generic ( T_OPEN : integer := 100000000 );
+        Port ( Clk     : in  STD_LOGIC;
+               Reset   : in  STD_LOGIC;
+               Key     : in  STD_LOGIC_VECTOR (7 downto 0);
+               Key_Rdy : in  STD_LOGIC;
+               Y       : out STD_LOGIC);
+    end component;
+
+    constant T : time := 10 ns;
+
+    constant K1 : STD_LOGIC_VECTOR (7 downto 0) := X"1C";
+    constant K2 : STD_LOGIC_VECTOR (7 downto 0) := X"42";
+    constant K3 : STD_LOGIC_VECTOR (7 downto 0) := X"23";
+    constant K4 : STD_LOGIC_VECTOR (7 downto 0) := X"42";
+
+    type key_array is array (0 to 16) of STD_LOGIC_VECTOR (7 downto 0);
+    constant Keys : key_array := (X"15", X"1D", K1, K2, K3, K4, X"24", X"2D",
+                                  K1, K2, K3, K1, K2, K3, K4, X"2C", X"35");
+
+    signal Clk     : STD_LOGIC := '0';
+    signal Reset   : STD_LOGIC := '0';
+    signal Key     : STD_LOGIC_VECTOR (7 downto 0) := X"00";
+    signal Key_Rdy : STD_LOGIC := '0';
+    signal Y       : STD_LOGIC;
+begin
+    UUT: Zamek generic map ( T_OPEN => 5 )
+               port map ( Clk => Clk, Reset => Reset, Key => Key, Key_Rdy => Key_Rdy, Y => Y );
+
+    Clk <= not Clk after T / 2;
+
+    Stim: process
+    begin
+        wait for T;
+        Reset <= '1';
+        wait for T;
+        Reset <= '0';
+        wait for T;
+        for i in Keys'range loop
+            Key <= Keys(i);
+            Key_Rdy <= '1', '0' after T;
+            wait for 4 * T;
+            Key <= X"F0";
+            Key_Rdy <= '1', '0' after T;
+            wait for 2 * T;
+            Key <= Keys(i);
+            Key_Rdy <= '1', '0' after T;
+            wait for 8 * T;
+        end loop;
+        wait;
+    end process;
+end Behavioral;
