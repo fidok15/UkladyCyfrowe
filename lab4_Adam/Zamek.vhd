@@ -45,8 +45,6 @@ begin
                 when S1 =>
                     if Key = X"F0" then
                         next_state <= S2;
-                    elsif Key = K1 then
-                        next_state <= S1;
                     else
                         next_state <= E1;
                     end if;
@@ -69,8 +67,6 @@ begin
                 when S4 =>
                     if Key = X"F0" then
                         next_state <= S5;
-                    elsif Key = K2 then
-                        next_state <= S4;
                     else
                         next_state <= E1;
                     end if;
@@ -93,8 +89,6 @@ begin
                 when S7 =>
                     if Key = X"F0" then
                         next_state <= S8;
-                    elsif Key = K3 then
-                        next_state <= S7;
                     else
                         next_state <= E1;
                     end if;
@@ -117,8 +111,6 @@ begin
                 when S10 =>
                     if Key = X"F0" then
                         next_state <= S11;
-                    elsif Key = K4 then
-                        next_state <= S10;
                     else
                         next_state <= E1;
                     end if;
