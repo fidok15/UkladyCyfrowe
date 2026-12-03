@@ -15,14 +15,14 @@ architecture Behavioral of Zamek_tb is
 
     constant T : time := 10 ns;
 
-    constant A : STD_LOGIC_VECTOR (7 downto 0) := X"1C";
-    constant B : STD_LOGIC_VECTOR (7 downto 0) := X"42";
-    constant C : STD_LOGIC_VECTOR (7 downto 0) := X"23";
-    constant D : STD_LOGIC_VECTOR (7 downto 0) := X"42";
+    constant K1 : STD_LOGIC_VECTOR (7 downto 0) := X"1C";
+    constant K2 : STD_LOGIC_VECTOR (7 downto 0) := X"42";
+    constant K3 : STD_LOGIC_VECTOR (7 downto 0) := X"23";
+    constant K4 : STD_LOGIC_VECTOR (7 downto 0) := X"42";
 
     type key_array is array (0 to 16) of STD_LOGIC_VECTOR (7 downto 0);
-    constant Keys : key_array := (X"15", X"1D", A, B, C, D, X"24", X"2D",
-                                  A, B, C, A, B, C, D, X"2C", X"35");
+    constant Keys : key_array := (X"15", X"1D", K1, K2, K3, K4, X"24", X"2D",
+                                  K1, K2, K3, K1, K2, K3, K4, X"2C", X"35");
 
     signal Clk     : STD_LOGIC := '0';
     signal Reset   : STD_LOGIC := '0';
