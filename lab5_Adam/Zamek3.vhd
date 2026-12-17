@@ -43,46 +43,42 @@ begin
             if Busy = '0' then
                 next_state <= S4;
             end if;
-        elsif Key_Rdy = '1' and E0 = '0' then
+        elsif Key_Rdy = '1' and E0 = '0' and F0 = '0' then
             case state is
                 when S0 =>
-                    if F0 = '1' and Key = K1 then
+                    if Key = K1 then
                         next_state <= S1;
                     end if;
                 when S1 =>
-                    if F0 = '1' then
-                        if Key = K2 then
-                            next_state <= S2;
-                        elsif Key = K1 then
-                            next_state <= S1;
-                        else
-                            next_state <= S0;
-                        end if;
+                    if Key = K2 then
+                        next_state <= S2;
+                    elsif Key = K1 then
+                        next_state <= S1;
+                    else
+                        next_state <= S0;
                     end if;
                 when S2 =>
-                    if F0 = '1' then
-                        if Key = K3 then
-                            next_state <= S3;
-                        elsif Key = K1 then
-                            next_state <= S1;
-                        else
-                            next_state <= S0;
-                        end if;
+                    if Key = K3 then
+                        next_state <= S3;
+                    elsif Key = K1 then
+                        next_state <= S1;
+                    else
+                        next_state <= S0;
                     end if;
                 when S3 =>
-                    if F0 = '1' then
-                        if Key = K4 then
-                            next_state <= W;
-                        elsif Key = K1 then
-                            next_state <= S1;
-                        else
-                            next_state <= S0;
-                        end if;
+                    if Key = K4 then
+                        next_state <= W;
+                    elsif Key = K1 then
+                        next_state <= S1;
+                    else
+                        next_state <= S0;
                     end if;
                 when W =>
                     null;
                 when S4 =>
-                    if F0 = '0' then
+                    if Key = K1 then
+                        next_state <= S1;
+                    else
                         next_state <= S0;
                     end if;
             end case;
